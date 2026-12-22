@@ -117,7 +117,9 @@ enum GeminiStatusReader {
         return nil
     }
     static func read(_ url:URL)->[GeminiState]?{
-        guard (try? url.resourceValues(forKeys:[.isRegularFileKey,.isSymbolicLinkKey])).map({$0.isRegularFile==true && $0.isSymbolicLink==false})==true else{return nil}
+        let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
+        guard let attributes = try? url.resourceValues(forKeys: keys),
+              attributes.isRegularFile == true, attributes.isSymbolicLink == false else { return nil }
         let wal=url.path+"-wal",shm=url.path+"-shm"
         let activeWAL=fm.fileExists(atPath:wal)
         // Do not create a database, journal or missing shared-memory sidecar.
