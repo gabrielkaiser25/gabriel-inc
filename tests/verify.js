@@ -271,10 +271,18 @@
  }
  const lazy=new OfficeCat();for(let i=0;i<lazy.next&&lazy.phase==='nap';i++)lazy.update();
  assert(lazy.phase==='wake','wakes automatically');
+ // A fresh test window may inherit Reduce Motion. Exercise both states
+ // explicitly with a sleeping cat and keep animation on for the route suite.
+ Object.assign(kitty,new OfficeCat());
+ prefs.animate=false;applyPrefs();state.redraw=true;frame();
+ const frozen=kitty.age;
+ assert($('kitten').disabled,'paused pet target');
+ $('kitten').click();state.redraw=true;frame();
+ assert(kitty.age===frozen&&kitty.phase==='nap'&&kitty.affection===0,'paused');
+ prefs.animate=true;applyPrefs();state.redraw=true;frame();
+ assert(!$('kitten').disabled,'enabled pet target');
  $('kitten').click();assert(kitty.affection>0&&kitty.phase==='wake','pet cat');
- const motionBefore=prefs.animate;
- prefs.animate=false;const frozen=kitty.age;state.redraw=true;frame();assert(kitty.age===frozen,'paused');
- prefs.animate=motionBefore;Object.assign(kitty,new OfficeCat());
+ Object.assign(kitty,new OfficeCat());state.redraw=true;frame();
  assert(getComputedStyle($('kitten')).position==='absolute','cat target positioned');
  const k=$('kitten').getBoundingClientRect(),stage=$('scene').getBoundingClientRect();
  assert(Math.abs(k.left+k.width/2-(stage.left+homeBed[0]*stage.width/W))<2,'cat hit area');

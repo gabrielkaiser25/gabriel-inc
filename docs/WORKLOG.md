@@ -2,6 +2,10 @@
 
 Put the newest meaningful change first. Keep entries short and reproducible. Include the date, PR or scope, user-visible result, verification, limitations and follow-up. Put exact commit identities in PR records to avoid a self-referencing commit.
 
+## 2026-12-22 · Deterministic UI fixtures
+
+The hosted Mac reached the petting check without the expected starting state. Reset the test cat, verify that a paused click does nothing and explicitly enable animation before testing the real click handler. The app still respects Reduce Motion on first launch.
+
 ## 2026-12-22 · Initial CI compatibility
 
 The hosted Swift compiler timed out inferring a nested optional expression in the Gemini reader. Split the lookup into typed keys and explicit guards. Missing files, non-regular files and symbolic links still fail closed. The provider fixtures cover the missing-file and symlink cases.
