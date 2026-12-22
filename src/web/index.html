@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Gabriel Inc.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><canvas id="brand" width="271" height="46" aria-label="Gabriel Inc."></canvas></div>
+  <div id="providers">
+    <button id="codex" title="Show Codex agents"><canvas width="18" height="16" id="iconCodex" aria-hidden="true"></canvas><span>Codex</span><b id="numCodex">–</b></button>
+    <button id="claude" title="Show Claude agents"><canvas width="18" height="16" id="iconClaude" aria-hidden="true"></canvas><span>Claude</span><b id="numClaude">–</b></button>
+    <button id="gemini" title="Show Gemini agents"><canvas width="18" height="16" id="iconGemini" aria-hidden="true"></canvas><span>Gemini</span><b id="numGemini">–</b></button>
+    <button id="grok" title="Show Grok agents"><canvas width="18" height="16" id="iconGrok" aria-hidden="true"></canvas><span>Grok</span><b id="numGrok">–</b></button>
+  </div>
+  <div class="switch" aria-label="Activity source">
+    <button id="live" aria-pressed="true"><i></i>Live</button><button id="demo" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg>Demo</button>
+  </div>
+</header>
+<main><div id="stage">
+  <img id="rooms" hidden src="rooms.png" alt="">
+  <canvas id="scene" width="1536" height="984" aria-label="Ten department desks and eight lounge seats in a pixel art office"></canvas>
+  <div id="spots"></div>
+  <button id="coolerZone" aria-label="Water cooler" title="Water cooler" disabled><span id="smallTalk" hidden></span></button>
+  <canvas id="walkLayer" width="1536" height="984" aria-hidden="true"></canvas>
+  <button id="kitten" aria-label="Wake the office cat" title="Wake the office cat"></button>
+  <button id="thermometer" aria-label="Lisbon weather and previews" title="Lisbon weather"></button>
+  <button id="weatherReset" hidden title="End weather preview"></button>
+  <button id="skyLeft" class="window" title="Preview the sky" aria-label="Preview the sky"></button>
+  <button id="skyRight" class="window" title="Preview the sky" aria-label="Preview the sky"></button>
+  <button id="skyReset" hidden title="Return to local time"></button>
+</div></main>
+<footer>
+  <button id="roster" title="Show the office roster">
+    <span><i class="working"></i><strong id="working">0</strong> working</span>
+    <span><i class="waiting"></i><strong id="waiting">0</strong> waiting</span>
+    <span id="quietSlot" hidden><i class="quiet"></i><strong id="quiet">0</strong> quiet</span>
+    <span><i class="free"></i><strong id="free">10</strong> <span id="deskCountLabel">desks free</span></span>
+    <span id="extra" hidden></span>
+  </button>
+  <button id="weatherButton" title="Lisbon weather"><canvas id="wxIcon" width="20" height="18" aria-hidden="true"></canvas><span id="weatherText">Lisbon</span></button>
+  <div class="tools">
+    <button id="report" hidden title="Finish one demo subagent's task and deliver its report">Send report</button>
+    <button id="tour" hidden title="Move a demo agent to the next room and call the cat">Room tour</button>
+    <button id="shift" hidden title="Simulate the end of the shift">End shift</button>
+    <button id="info" title="View connection status and visibility settings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 16V13 M7 16V10 M12 16V7 M17 16V4" stroke-width="3"/></svg><span id="sync">Connecting…</span></button>
+    <button id="motion" title="Pause animation" aria-label="Pause animation"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 4h3.5v12H5zM12 4h3.5v12H12z"/></svg></button>
+    <button id="options" title="Office settings" aria-label="Office settings"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 6h7m5 0h6M2 16h3m5 0h10"/><circle cx="11" cy="6" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button>
+  </div>
+</footer>
+<div id="shade" hidden></div>
+<aside id="panel" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
+  <div class="panelBar"><button id="back" aria-label="Back" hidden>‹</button><span id="label">OFFICE</span><button id="close" aria-label="Close">×</button></div>
+  <div id="detail"></div>
+</aside>
+<script src="office.js"></script>
+<script src="providers.js"></script>
+<script src="studio.js"></script>
+<script src="lounge.js"></script>
+<script src="sky.js"></script>
+<script src="sound.js"></script>
+<script src="weather.js"></script>
+<script src="elements.js"></script>
+<script src="paths.js"></script>
+<script src="doors.js"></script>
+<script src="window-cat.js"></script>
+<script src="cat.js"></script>
+<script src="greeting.js"></script>
+<script src="handoff.js"></script>
+<script src="commute.js"></script>
+<script src="cooler.js"></script>
+<script src="app.js"></script>
+</body></html>

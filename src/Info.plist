@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>GabrielInc</string>
+<key>CFBundleName</key><string>Gabriel Inc.</string>
+<key>CFBundleDisplayName</key><string>Gabriel Inc.</string>
+<key>CFBundleIconFile</key><string>Office</string>
+<key>CFBundleIdentifier</key><string>io.github.gabrielkaiser25.gabriel-inc</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleVersion</key><string>19</string>
+<key>CFBundleShortVersionString</key><string>2.9</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSHumanReadableCopyright</key><string>© 2026 Gabriel Inc. contributors</string>
+</dict></plist>
